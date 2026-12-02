@@ -1,44 +1,39 @@
-# SoulCode · Aula 18 — Atendimento com múltiplos agentes no n8n
+# SoulCode · Aula 18 — Multiagentes no n8n
 
-Atividade da SoulCode que demonstra a triagem de perguntas no chat e o encaminhamento para especialistas técnicos ou comerciais usando Google Gemini e Google Sheets.
+**Atividade em grupo · Grupo 04**  
+**Integrantes** Ludimila, Michael e Rhayssa  
+**Professor** Yuri Komuta
 
-> **Atividade do Bootcamp Inteligência Artificial LLM — SoulCode**  
-> **Desenvolvimento:** Michael Rafael · **Professor:** Yuri Komuta  
-> **Aplicação:** OrionByTech | Atendimento técnico e comercial
-
-## 🌐 Testar o chat público
+## Testar o chat público
 
 **[Abrir o chat de atendimento da OrionByTech](https://n8n.orionbytech.com.br/webhook/9a470f8a-c95f-4587-aa38-e53cfa2d5cb3/chat)**
 
-Experimente perguntar **“Quais os planos disponíveis?”** ou **“Minha integração com o WhatsApp parou. O suporte resolve ou preciso contratar outro plano?”**
+Para testar o novo ramo, envie **“Preciso da segunda via do meu boleto. Como faço?”**. Use perguntas fictícias e evite dados pessoais.
 
-> Chat didático. Use perguntas de teste, sem dados pessoais ou confidenciais.
+## Objetivo e solução
 
-## Como o fluxo funciona
+Expandimos a triagem do atendimento da OrionByTech para incluir o **Financeiro**. O orquestrador classifica a mensagem, o Switch aciona a rota correspondente e o Revisor de Qualidade prepara a resposta do especialista para o chat.
 
-1. O Chat Trigger recebe a mensagem.
-2. O agente orquestrador classifica a intenção e o Switch seleciona o ramo técnico ou comercial.
-3. O especialista técnico atende dúvidas de suporte e integração. O especialista comercial dispõe da ferramenta `consultar_planilha_de_preços` para verificar planos, valores e benefícios no Google Sheets.
-4. O revisor de qualidade ajusta a resposta antes de devolvê-la ao chat.
-
-## Como executar
-
-1. Importe o [JSON do workflow](workflow/soulcode-aula18-multiagentes.json) no n8n.
-2. Associe suas credenciais aos modelos Gemini e à ferramenta do Google Sheets. Selecione uma planilha e uma aba que a credencial possa ler.
-3. Abra o chat de teste no editor e envie as perguntas abaixo.
-
-| Pergunta | O que observar |
+| Rota | Atendimento |
 | --- | --- |
-| Estou recebendo erro 401 ao autenticar a API via webhook. | O Switch encaminha para o especialista técnico. |
-| Quais os planos disponíveis? | O fluxo segue pelo ramo comercial. Confira nos logs se o agente consultou a planilha e se a resposta corresponde aos dados retornados. |
-| Minha integração com o WhatsApp parou. Isso é algo que o suporte resolve ou preciso contratar outro plano? | Pergunta com intenção ambígua. Observe a classificação escolhida e se a resposta evita afirmar condições comerciais sem evidência. |
+| Técnico | Suporte, erros de API e integrações |
+| Comercial | Planos, preços e contratação, com consulta ao Google Sheets |
+| Financeiro | Segunda via de boleto, nota fiscal, cobranças, estornos e reembolsos |
+| Fora do escopo | Apresenta os assuntos atendidos e pede que o usuário esclareça a solicitação |
 
-O JSON vem desativado e com os campos da planilha e das credenciais para configurar na sua instância. Se publicar outra cópia, use o endereço do Chat Trigger dessa cópia.
+O Financeiro usa Google Gemini e envia seu rascunho ao Revisor. Ele diferencia análise, processamento e crédito de reembolso. Usa valores e prazos de uma política confirmada ou dados do usuário devidamente identificados, e apresenta cálculos hipotéticos como simulações.
 
-## Correção aplicada no ramo comercial
+## Entregáveis
 
-Ao receber o item do Switch, o especialista comercial recupera a mensagem original diretamente do primeiro item do Chat Trigger. Isso evita o erro `No prompt specified` observado com a referência anterior por `.item`.
+- [Workflow importável](workflow/soulcode-aula18-multiagentes.json)
+- [Roteiro de testes e resultados observados](docs/roteiro-testes.md)
+- [Texto para a entrega no Classroom](docs/entrega-classroom.md)
 
-```text
-{{ $('When chat message received').first().json.chatInput }}
-```
+## Executar em outra instância
+
+1. Importe o JSON pelo editor do n8n.
+2. Configure as credenciais Gemini em cada nó de modelo e selecione um modelo disponível na sua conta.
+3. Configure a credencial Google Sheets no nó `consultar_planilha_de_preços` e selecione a planilha e a aba do catálogo.
+4. Execute o roteiro no chat do editor. Se publicar a cópia, use a URL gerada pelo Chat Trigger da sua instância.
+
+A cópia do repositório é desativada e remove as referências a credenciais e à planilha original. Ela foi preparada a partir da exportação anterior com as alterações documentadas no fluxo publicado. Os testes abaixo se referem à instância da atividade.
