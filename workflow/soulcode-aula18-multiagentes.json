@@ -1,0 +1,462 @@
+{
+  "name": "Mult Agents com Gemini e GSheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Passo 1\n- Entrada (when chat message received)\nRecebe a pergunta do usuário.\n",
+        "height": 320,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1824,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "b36891e3-09ce-44dc-b2d0-9dab4693fa5a",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "No que posso te ajudar hoje?",
+        "options": {
+          "subtitle": "Estamos aqui para te ajudar",
+          "title": "Contato da empresa OrionByTech! 👋"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -1776,
+        -224
+      ],
+      "id": "4e0eacde-5dac-4ee2-94ee-de7547022270",
+      "name": "When chat message received",
+      "webhookId": "b3c23ec3-2b19-44e1-8664-96e264ffdcaf"
+    },
+    {
+      "parameters": {
+        "content": "## Agente 1 \n- Triagem (Orquestrador): Analisa a mensagem e classifica a intenção estritamente em TECNICO ou COMERCIAL .\nUtiliza temperatura baixa ( 0.1 ) para garantir previsibilidade.",
+        "height": 480,
+        "width": 384,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1520,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "af616a20-34a2-4b91-9086-fc316148540c",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Você é um agente de triagem. Sua única função é analisar a mensagem do usuário e classificá-la em uma das 2 categorias exatas: TÉCNICO ou COMERCIAL.\n\nRegras:\n\n1. Se a dúvida for sobre erros, bus, API, integrações, configuração ou suporte, responda APENAS: TÉCNICO.\n2. Se a dúvida for sobre preços, plenos, contratações, demonstrações ou vendas, responda APENAS: COMERCIAL.\n3. Não adicione pontuação, explicação ou qualquer outra palavra."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1472,
+        -224
+      ],
+      "id": "9f400141-0dfb-429c-8cde-88680daea4b4",
+      "name": "Agente Orquestrador"
+    },
+    {
+      "parameters": {
+        "content": "### 3. Roteador (Switch): \nLê a classificação gerada pelo Agente de Triagem e direciona o fluxo para o caminho correspondente.",
+        "height": 480,
+        "width": 272,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1104,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "93411101-dafb-44c1-a7ef-a756451ceb6d",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "TÉCNICO",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "4b233328-88a5-425c-9500-eeb09279c02d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "TECNICO"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "2f2874ba-36de-49f2-995f-16267f590b2d",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "COMERCIAL",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "COMERCIAL"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -1056,
+        -224
+      ],
+      "id": "1c6738a3-02ab-4534-b0fe-0de7a75941b3",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "content": "Agente 2A:\n - Especialista Técnico: Responde dúvidas de suporte, erros, integrações e APIs com foco objetivo e técnico.",
+        "height": 352,
+        "width": 448
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -800,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "7d0aabcb-289d-4af7-a801-7ae0769143a1",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('When chat message received').item.json.chatInput }}",
+        "options": {
+          "systemMessage": "Você é um Agente Especialista em Suporte Técnico Sênior. Responda aio dúvida do usuário de forma técnica, estruturada e passo a passo. Foque em diagnóstico de erros, boas práticas de integração e soluções diretas."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -736,
+        -304
+      ],
+      "id": "f7fe05b0-db6a-4c94-8f10-b8f3415898f1",
+      "name": "Agente 2A - Especialista técnico"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {
+          "temperature": 0.5
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -720,
+        304
+      ],
+      "id": "85ecb97d-fa09-47b7-a656-95d498d81649",
+      "name": "Google Gemini Chat Model1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {
+          "temperature": 0.5
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -736,
+        -160
+      ],
+      "id": "83b09ffd-95f0-47c0-a847-c60a1786dbae",
+      "name": "Gemini 2.5 pro"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -1488,
+        -64
+      ],
+      "id": "805c4496-6041-4f66-8cc6-8a08b8a70549",
+      "name": "Gemini 3.1"
+    },
+    {
+      "parameters": {
+        "content": "### Agente 2B:\n- Especialista Comercial: Responde dúvidas sobre planos, preços, contratos e vendas com tom consultivo.",
+        "height": 496,
+        "width": 448,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -800,
+        -16
+      ],
+      "typeVersion": 1,
+      "id": "89caaa92-aa3e-4e17-a193-4d40e8df2f7b",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('When chat message received').first().json.chatInput }}",
+        "options": {
+          "systemMessage": "Você é um Agente Especialista em Comercial Sênior. Sempre utilize a ferramenta 'consultar_planilha_de_preços' para verificar os valores, planos e benefícios atualizados antes de responder ao cliente.\n\nRegras: \n1. Nunca invente preços ou condições que não estejam na planilha.\n2. Responda de forma consultiva, destacando o plano mais adequado a necessidade do cliente.\n3. Caso não encontre a informação na planilha, informe educamente e ofereça o contato com o time de vendas"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -704,
+        80
+      ],
+      "id": "bed2a792-fc42-47e2-ac05-24a6cc617fa0",
+      "name": "Agente 2B - Especialista Comercial"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Pergunta original do usuário:\n {{ $('When chat message received').item.json.chatInput }}\n\nRascunho gerado pelo especialista:\n{{ $json.output }}",
+        "options": {
+          "systemMessage": "You are a helpful assistantAgente 3 - Revisor de Qualidade\n\nVocê é um agente Revisor de Qualidade. Sua tarefa é revisar o rascunho gerado pelo especialista antes de enviar ao cliente. \n\nRegras:\n1.Mantenha todas as informações técnicas ou comerciais corretas(especialmente valores e nomes de planos).\n2.Garanta que o tom seja profissional, empático e claro. \n3.Formate a resposta de modo legível.\n4.Retorne apenas a resposta final pronta para o usuário, sem comentários internos."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -128,
+        -256
+      ],
+      "id": "fc6f9623-c82b-49c4-82d0-c2a5efefcc2d",
+      "name": "Agente 3 -revisor de qualidade"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -80,
+        -16
+      ],
+      "id": "88b9bd94-a0f1-47d8-9bd0-9e07d4dabcc4",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "content": "### Agente 3:\n- Revisor de Qualidade: Recebe o rascunho gerado pelo especialista, verifica a clareza, ajusta o tom de voz da\nempresa e entrega a resposta final polida ao usuário.",
+        "height": 576,
+        "width": 624,
+        "color": "#0787A6"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -272,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "aec3c4c8-9eae-414a-8ae3-bcbeb5b20529",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get row(s) in sheet in Google Sheets",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -512,
+        288
+      ],
+      "id": "a50a8a8c-8b75-4d12-8dde-9ecd00aa44c0",
+      "name": "consultar_planilha_de_preços"
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Agente Orquestrador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente Orquestrador": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Agente 2A - Especialista técnico",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Agente 2B - Especialista Comercial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agente 2B - Especialista Comercial",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini 2.5 pro": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agente 2A - Especialista técnico",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini 3.1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agente Orquestrador",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente 2A - Especialista técnico": {
+      "main": [
+        [
+          {
+            "node": "Agente 3 -revisor de qualidade",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agente 3 -revisor de qualidade",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente 2B - Especialista Comercial": {
+      "main": [
+        [
+          {
+            "node": "Agente 3 -revisor de qualidade",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "consultar_planilha_de_preços": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agente 2B - Especialista Comercial",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false
+}
