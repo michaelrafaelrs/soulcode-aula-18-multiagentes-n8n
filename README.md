@@ -21,6 +21,13 @@ Expandimos a triagem do atendimento da OrionByTech para incluir o **Financeiro**
 | Financeiro | Segunda via de boleto, nota fiscal, cobranças, estornos e reembolsos |
 | Fora do escopo | Apresenta os assuntos atendidos e pede que o usuário esclareça a solicitação |
 
+### Agentes especialistas
+
+- **Agente de Triagem (Orquestrador):** identifica a intenção da mensagem e classifica a solicitação conforme as categorias de atendimento.
+- **Agente Especialista Técnico:** responsável por dúvidas de suporte técnico, erros, APIs e integrações.
+- **Agente Especialista Comercial:** atende solicitações sobre planos, preços e contratações, consultando informações atualizadas no Google Sheets.
+- **Agente Especialista Financeiro:** direcionado a solicitações de segunda via de boletos, notas fiscais, cobranças, estornos e reembolsos.
+- **Agente Revisor de Qualidade:** recebe as respostas dos especialistas, revisa clareza, coerência e tom profissional antes de apresentar a resposta final ao usuário.
 O Financeiro usa Google Gemini e envia seu rascunho ao Revisor. Ele diferencia análise, processamento e crédito de reembolso. Usa valores e prazos de uma política confirmada ou dados do usuário devidamente identificados, e apresenta cálculos hipotéticos como simulações.
 
 ## Entregáveis
