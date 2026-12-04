@@ -21,13 +21,15 @@ Expandimos a triagem do atendimento da OrionByTech para incluir o **Financeiro**
 | Financeiro | Segunda via de boleto, nota fiscal, cobranças, estornos e reembolsos |
 | Fora do escopo | Apresenta os assuntos atendidos e pede que o usuário esclareça a solicitação |
 
-### Agentes especialistas
+### Agentes e componentes do fluxo
 
-- **Agente de Triagem (Orquestrador):** identifica a intenção da mensagem e classifica a solicitação conforme as categorias de atendimento.
-- **Agente Especialista Técnico:** responsável por dúvidas de suporte técnico, erros, APIs e integrações.
-- **Agente Especialista Comercial:** atende solicitações sobre planos, preços e contratações, consultando informações atualizadas no Google Sheets.
-- **Agente Especialista Financeiro:** direcionado a solicitações de segunda via de boletos, notas fiscais, cobranças, estornos e reembolsos.
-- **Agente Revisor de Qualidade:** recebe as respostas dos especialistas, revisa clareza, coerência e tom profissional antes de apresentar a resposta final ao usuário.
+- **Agente Orquestrador (Triagem):** identifica a intenção principal da mensagem e classifica em TÉCNICO, COMERCIAL, FINANCEIRO ou OUTROS.
+- **Roteador (Switch):** direciona as solicitações para o caminho correspondente à classificação.
+- **Agente 2A – Especialista Técnico:** atende dúvidas sobre suporte, erros, configurações, APIs e integrações.
+- **Agente 2B – Especialista Comercial:** responde sobre planos, preços, propostas, demonstrações e mudanças de plano, consultando informações no Google Sheets.
+- **Agente 2C – Especialista Financeiro:** atende solicitações sobre segunda via de boletos, notas fiscais, pagamentos, cobranças, estornos e reembolsos.
+- **Orientação fora do escopo:** apresenta os assuntos atendidos e solicita que o usuário esclareça sua necessidade quando a mensagem for ambígua, uma saudação ou estiver fora das categorias disponíveis.
+- **Agente 3 – Revisor de Qualidade:** recebe as respostas dos agentes especialistas, verifica a clareza e preserva as informações confirmadas antes de entregar a resposta final ao usuário.
 O Financeiro usa Google Gemini e envia seu rascunho ao Revisor. Ele diferencia análise, processamento e crédito de reembolso. Usa valores e prazos de uma política confirmada ou dados do usuário devidamente identificados, e apresenta cálculos hipotéticos como simulações.
 
 ## Entregáveis
