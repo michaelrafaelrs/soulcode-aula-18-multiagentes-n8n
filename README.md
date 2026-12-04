@@ -1,7 +1,7 @@
 # SoulCode · Aula 18 — Multiagentes no n8n
 
 **Atividade em grupo · Grupo 04**  
-**Integrantes** Ludimila, Michael e Rhayssa  
+**Integrantes** Ludmila, Michael e Rhayssa  
 **Professor** Yuri Komuta
 
 ## Testar o chat público
