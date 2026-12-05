@@ -1,7 +1,5 @@
 # SoulCode · Aula 18 — Multiagentes no n8n
 
-**Atividade em grupo · Grupo 04**  
-**Integrantes** Ludmila, Michael e Rhayssa  
 **Professor** Yuri Komuta
 
 ## Testar o chat público
@@ -46,3 +44,8 @@ O Financeiro usa Google Gemini e envia seu rascunho ao Revisor. Ele diferencia a
 4. Execute o roteiro no chat do editor. Se publicar a cópia, use a URL gerada pelo Chat Trigger da sua instância.
 
 A cópia do repositório é desativada e remove as referências a credenciais e à planilha original. Ela foi preparada a partir da exportação anterior com as alterações documentadas no fluxo publicado. Os testes abaixo se referem à instância da atividade.
+
+## Autores
+- [Ludmila Carvalho](https://github.com/Ludmilaalc)
+- [Michael Rafael](https://github.com/michaelrafaelrs)
+- [Rhayssa Andretto](https://github.com/rhayssaandretto)
