@@ -9,3 +9,6 @@ No teste de segunda via de boleto, o fluxo passou pelo Financeiro e pelo Revisor
 
 - [Testar o chat público](https://n8n.orionbytech.com.br/webhook/9a470f8a-c95f-4587-aa38-e53cfa2d5cb3/chat)
 - [Repositório com o workflow e roteiro de testes](https://github.com/michaelrafaelrs/soulcode-aula-18-multiagentes-n8n)
+
+
+## Obs.: A Rhayssa fez os commits, porém não consta  o nome dela como "Contributors", mas consta nos commits realizados por ela.
